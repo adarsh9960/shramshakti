@@ -1,0 +1,3 @@
+# Workers static assets rewrites (not redirects — status 200 keeps the URL)
+/            /index.html    200
+/404.html    /404.html      404
