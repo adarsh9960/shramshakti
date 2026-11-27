@@ -827,7 +827,7 @@ h4 { font-size: 1.02rem; }
 .franchise-cta__copy p { color: #c3d8ee; max-width: 30rem; }
 .franchise-cta__media {
   position: relative;
-  background: url("assets/partner.webp") center/cover no-repeat;
+  background: url("../assets/img/partner.webp") center/cover no-repeat;
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
 }
 .franchise-cta__media::after {

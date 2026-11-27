@@ -18,7 +18,7 @@ HTML, CSS and vanilla JavaScript. No framework, no build step, no server-side co
 | `refund-cancellation.html` | Cancellations, refunds, claims, franchise fees |
 | `404.html` | Not-found page |
 
-Supporting files: `style.css` (design system), `script.js` (nav, reveal, forms, events),
+Supporting files: `css/style.css` (design system), `js/script.js` (nav, reveal, forms, events),
 `analytics.js` (consent + GA4 / GTM / Meta Pixel), `sitemap.xml`, `robots.txt`,
 `site.webmanifest`, `favicon.ico`, `og-image.jpg`, `assets/`.
 
@@ -92,11 +92,12 @@ popup. Timing and cooldown are `autoOpenDelay` / `autoOpenCooldownDays` in the s
 **Testimonials** on the home page and the **India landmarks band** above the footer are
 placeholders:
 
-- `assets/testimonials/t1–t6.jpg` — 240×240 images, replace with real photos, same filenames.
+- `assets/img/testimonials/t1–t6.jpg` — 240×240 images, kept for when real photos arrive.
+  The cards currently render initials instead, so these are not requested by the page.
 - The six quotes and names in `tools/build_website.py` (`TESTIMONIALS`) are written as layout
   filler. Replace them with real, permissioned client feedback before publishing — the source
   carries a `PLACEHOLDER TESTIMONIALS` comment so it is easy to find.
-- `assets/img/india-landmarks-road.png` (2048×560) is the band background; the two bike PNGs
+- `assets/img/india-landmarks-road.webp` is the band background; the two bike WebPs
   (300×190) ride across it. Drop your own artwork in with the same names and ratios. The
   animation pauses on hover and stops entirely under `prefers-reduced-motion`.
 
@@ -123,7 +124,7 @@ Opportunity, Pincode, State.
 3. Optionally set `NOTIFY_EMAIL` at the top of the script to get an email per lead.
 4. Deploy → New deployment → Web app. Execute as **Me**, access **Anyone**. Authorise, then copy
    the URL ending in `/exec`.
-5. Open `form.js` and paste that URL into `SHEET_ENDPOINT`:
+5. Open `js/form.js` and paste that URL into `SHEET_ENDPOINT`:
 
    ```js
    var SHEET_ENDPOINT = window.SHEET_ENDPOINT || "https://script.google.com/macros/s/AKfy…/exec";
@@ -156,7 +157,7 @@ Check in this order — the first one is the usual culprit:
    A Google sign-in page or HTTP 401 means the deployment is not public:
    Apps Script → **Deploy → Manage deployments → edit (pencil)** →
    *Execute as*: **Me**, *Who has access*: **Anyone** → Deploy.
-   The URL stays the same, so nothing needs changing in `form.js`.
+   The URL stays the same, so nothing needs changing in `js/form.js`.
 2. **Script bound to the sheet?** If you created the Apps Script from
    script.google.com instead of the sheet's *Extensions → Apps Script*, set
    `SPREADSHEET_ID` at the top of `code.gs`, otherwise `getActiveSpreadsheet()` is null.
@@ -194,7 +195,7 @@ domain has to be pointed at the hosting account and the files uploaded there.
 
 Set these headers/caching rules if the host allows it:
 
-- `style.css`, `script.js`, `analytics.js`, images: `Cache-Control: public, max-age=31536000, immutable`
+- `css/*.css`, `js/*.js`, images and fonts: `Cache-Control: public, max-age=31536000, immutable`
 - HTML: `Cache-Control: public, max-age=600`
 - 404: serve `404.html`
 - Redirect `http` → `https` and non-www → `www` (canonicals use `https://www.theshramshakti.com`)
@@ -215,18 +216,51 @@ python3 tools/make_assets.py       # favicons, OG image, hero crops
 Edit those scripts for structural changes, or edit the HTML directly for one-off copy changes.
 Both stay valid — just don't regenerate over hand edits you want to keep.
 
+## Folder structure
+
+```
+website/                    <- repo root, deploy this folder as-is
+├── index.html  about.html  services.html  franchise.html
+├── franchise-calculator.html  industries.html  contact.html
+├── privacy-policy.html  terms-and-conditions.html  refund-cancellation.html
+├── 404.html
+├── css/
+│   ├── fonts.css           @font-face for the self-hosted fonts
+│   ├── style.css           tokens, layout, components
+│   ├── components.css      interactive layer: floaters, modal, testimonials, band
+│   └── app.min.css         generated — the only stylesheet the pages link
+├── js/
+│   ├── script.js           nav, reveal, marquee, floaters, modal triggers
+│   ├── form.js             validation + Google Sheets POST
+│   ├── countup.js          stat counters
+│   ├── calculator.js       franchise income calculator
+│   └── analytics.js        consent gate + GA4 / Meta Pixel loader
+├── assets/
+│   ├── fonts/              Inter + Plus Jakarta Sans (woff2, latin + latin-ext)
+│   ├── icons/              app icons, favicons, apple-touch-icon
+│   └── img/                logo, hero, depot, band, bikes, screenshots
+│       └── testimonials/   archived avatars, unused while cards show initials
+├── favicon.ico  og-image.jpg  site.webmanifest
+├── sitemap.xml  robots.txt  llms.txt  llms-full.txt
+├── .htaccess               gzip, caching, security headers
+└── README.md
+```
+
+Everything the browser requests sits under `css/`, `js/` or `assets/`; HTML lives at the root so
+URLs stay clean (`/services.html`, not `/pages/services.html`).
+
 ## Performance pipeline
 
 Everything below is automated; nothing here needs to be done by hand.
 
 | Command | What it does |
 |---|---|
-| `python3 tools/build_website.py` | Regenerates every HTML page. It also rebuilds `app.min.css` and re-stamps the `?v=` asset hash. |
-| `python3 tools/optimize.py` | Standalone CSS build: merges `fonts.css` + `style.css` + `components.css` into one minified `app.min.css`. |
+| `python3 tools/build_website.py` | Regenerates every HTML page. It also rebuilds `css/app.min.css` and re-stamps the `?v=` asset hash. |
+| `python3 tools/optimize.py` | Standalone CSS build: merges `css/fonts.css` + `css/style.css` + `css/components.css` into `css/app.min.css`. |
 | `python3 tools/make_assets.py` | Logo, OG image, favicons, hero crops. |
 | `python3 tools/make_placeholders.py --force` | Regenerates placeholder art. Refuses to run without `--force`, so it cannot overwrite the real artwork. |
 
-Edit `style.css`, `components.css` or `fonts.css` — never `app.min.css`, which is generated.
+Edit files in `css/` — never `css/app.min.css`, which is generated.
 
 ### Images
 
@@ -244,7 +278,7 @@ convert source.png -resize 1600x -strip -quality 78 -interlace Plane photo.jpg
 ### Fonts
 
 Self-hosted in `assets/fonts/` (latin + latin-ext subsets of Inter and Plus Jakarta
-Sans), declared in `fonts.css`. No request goes to Google, which removes two
+Sans), declared in `css/fonts.css`. No request goes to Google, which removes two
 round-trips from first paint. Font files are content-addressed by name, so replacing
 one needs a rename to bust caches.
 

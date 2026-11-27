@@ -373,7 +373,7 @@ body.modal-open { overflow: hidden; }
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 4;
-  background: url("assets/img/india-landmarks-road.webp") no-repeat center bottom;
+  background: url("../assets/img/india-landmarks-road.webp") no-repeat center bottom;
   background-size: cover;
   background-color: var(--paper);
   overflow: hidden;
