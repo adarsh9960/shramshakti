@@ -3,5 +3,8 @@
 .htaccess
 README.md
 wrangler.jsonc
+worker.js
 .assetsignore
+_headers
+_redirects
 assets/img/testimonials/
