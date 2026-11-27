@@ -1073,9 +1073,10 @@ h4 { font-size: 1.02rem; }
   border-radius: var(--radius);
   overflow: auto;
   background: #fff;
-  box-shadow: var(--shadow-sm);
+  color: #33506c;                    /* the wrapper paints white, so it must own its text colour */
+  box-shadow: var(--shadow);
 }
-table.data { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 34rem; }
+table.data { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 34rem; color: #33506c; background: #fff; }
 table.data th,
 table.data td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
 table.data thead th {
@@ -1087,6 +1088,7 @@ table.data thead th {
 }
 table.data tbody tr:last-child td { border-bottom: 0; }
 table.data tbody tr:nth-child(even) { background: #fbfdff; }
+table.data th, table.data td { color: inherit; }
 table.data td b { color: var(--navy); }
 table.data tfoot td { background: #f2f8ff; font-weight: 800; color: var(--navy); }
 
