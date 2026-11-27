@@ -1,0 +1,494 @@
+/* ==========================================================================
+   Interactive layer: floating actions, lead modal, testimonials, India band.
+   Loaded after style.css. All animation respects prefers-reduced-motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------- floating stack */
+.float-stack {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.35rem;
+  z-index: 65;
+  max-width: calc(100vw - 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .65rem;
+}
+.float-btn {
+  --size: 52px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  min-width: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -14px rgba(3, 28, 51, .6);
+  opacity: 0;
+  transform: translateY(18px) scale(.6);
+  animation: floatPop .58s cubic-bezier(.22, .9, .3, 1.3) forwards;
+  animation-delay: var(--d, 0s);
+  transition: transform .18s ease, box-shadow .18s ease;
+  isolation: isolate;
+}
+.float-btn[hidden] { display: none; }
+.float-btn:hover,
+.float-btn:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 32px -14px rgba(3, 28, 51, .7); }
+.float-btn__icon {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+}
+.float-btn__icon svg { width: 23px; height: 23px; }
+.float-btn__label { display: none; }   /* icon-only: the accessible name comes from aria-label */
+
+.float-btn--whatsapp { background: #1faa54; }
+@media (min-width: 941px) { .float-btn--call { display: none; } }   /* phones only */
+.float-btn--instagram { background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 48%, #6228d7 100%); }
+.float-btn--call { background: var(--blue); }
+
+/* pulsing halo behind the two "call now" style buttons */
+.float-btn--pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: floatPulse 2.8s ease-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.float-btn--whatsapp.float-btn--pulse::before { color: rgba(31, 170, 84, .55); }
+.float-btn--call.float-btn--pulse::before { color: rgba(7, 84, 166, .5); animation-delay: 1.2s; }
+
+@keyframes floatPop {
+  to { opacity: 1; transform: none; }
+}
+@keyframes floatPulse {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  65% { box-shadow: 0 0 0 16px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+/* --------------------------------------------------- quick form tab (mobile) */
+.quick-form-tab {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 66;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.35rem .62rem;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(180deg, #ff9a3c 0%, #ff6a00 100%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -12px rgba(255, 106, 0, .65);
+  transform: translateY(-50%);
+  animation: tabPop .55s cubic-bezier(.2, .9, .3, 1.25) .5s backwards;
+  transition: padding-left .2s ease, box-shadow .2s ease;
+}
+.quick-form-tab__text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);      /* reads bottom-to-top, like the reference */
+  font: 800 .76rem/1 var(--font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.quick-form-tab:hover { padding-left: .78rem; box-shadow: 0 16px 32px -12px rgba(255, 106, 0, .8); }
+.quick-form-tab:active { padding-left: .62rem; }
+.quick-form-tab:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+@keyframes tabPop {
+  from { opacity: 0; transform: translateY(-50%) translateX(-110%); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* spam honeypot — invisible to humans, tempting to bots */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------- Instagram floater (bottom left) */
+.ig-dock {
+  position: fixed;
+  left: 1.1rem;
+  bottom: 1.35rem;
+  z-index: 65;
+  pointer-events: none;
+}
+.ig-fab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  pointer-events: auto;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #ee2a7b 0%, #b3239b 52%, #6228d7 100%);
+  box-shadow: 0 14px 28px -14px rgba(3, 28, 51, .6);
+  animation: igFabPop .62s cubic-bezier(.22, .9, .3, 1.3) .45s backwards;
+  transition: transform .22s ease-in-out, box-shadow .22s ease-in-out;
+}
+.ig-fab svg { width: 24px; height: 24px; }
+.ig-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: igHalo 3.4s ease-in-out .9s infinite;
+  pointer-events: none;
+}
+.ig-fab:hover,
+.ig-fab:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 18px 34px -14px rgba(3, 28, 51, .72);
+}
+.ig-fab:active { transform: scale(.96); }
+
+@keyframes igFabPop {
+  0%   { opacity: 0; transform: translateY(18px) scale(.6); }
+  62%  { opacity: 1; transform: translateY(-4px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes igHalo {
+  0%   { box-shadow: 0 0 0 0 rgba(238, 42, 123, .40); }
+  60%  { box-shadow: 0 0 0 15px rgba(238, 42, 123, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(238, 42, 123, 0); }
+}
+
+@media (max-width: 940px) {
+  .ig-dock { left: .85rem; bottom: calc(.9rem + env(safe-area-inset-bottom)); }
+  .ig-fab { width: 46px; height: 46px; }
+  .ig-fab svg { width: 21px; height: 21px; }
+  body.has-cookie .ig-dock { opacity: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-fab { animation: none; transition: none; }
+  .ig-fab::after { animation: none; }
+}
+
+/* -------------------------------------------------------------- lead modal */
+.lead-modal { position: fixed; inset: 0; z-index: 90; display: none; }
+.lead-modal.is-open { display: block; }
+.lead-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 20, 36, .64);
+  backdrop-filter: blur(3px);
+  animation: fadeIn .22s ease;
+}
+.lead-modal__dialog {
+  position: relative;
+  width: min(36rem, calc(100% - 1.6rem));
+  margin: clamp(.8rem, 6vh, 4rem) auto;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
+  box-shadow: 0 40px 90px -34px rgba(0, 0, 0, .75);
+  animation: modalPop .34s cubic-bezier(.22, .9, .3, 1.25);
+}
+.lead-modal__dialog h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); margin-bottom: .4rem; }
+.lead-modal__sub { font-size: .93rem; color: var(--muted); margin-bottom: 1.1rem; }
+.lead-modal__close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color .16s ease, transform .16s ease;
+}
+.lead-modal__close:hover { background: var(--paper); transform: rotate(90deg); }
+.lead-modal__close svg { width: 16px; height: 16px; }
+.lead-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.lead-modal__foot a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--blue); }
+.lead-modal__foot svg { width: 14px; height: 14px; color: var(--orange); }
+.lead-modal__badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.lead-modal__badges span {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #1f4a72;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: .25rem .55rem;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(20px) scale(.965); }
+  to { opacity: 1; transform: none; }
+}
+body.modal-open { overflow: hidden; }
+
+/* ------------------------------------------------------------- testimonials */
+.testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+.tst-wrap { display: grid; gap: 1.1rem; justify-items: start; max-width: 62rem; }
+.tst-ticker {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: var(--tst-h, auto);
+  padding: 2px;
+  margin: -2px;
+  border-radius: calc(var(--radius) + 2px);
+}
+.tst-ticker__track { display: grid; gap: 1.15rem; }
+.tst-ticker.is-ready .tst-ticker__track { transition: transform .8s cubic-bezier(.45, 0, .2, 1); }
+.tst-ticker .testimonial { min-height: var(--tst-h, auto); padding: 1.9rem 1.8rem 1.6rem; gap: 1rem; }
+.tst-ticker .testimonial__quote { font-size: 1.02rem; line-height: 1.62; max-width: 54rem; }
+.tst-ticker__dots { display: flex; gap: .45rem; padding-left: .15rem; }
+.tst-ticker__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c4d6e8;
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease;
+}
+.tst-ticker__dot:hover { background: #9db6cf; }
+.tst-ticker__dot[aria-selected="true"] { width: 26px; background: var(--orange); }
+.tst-ticker .testimonial:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
+.testimonial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  padding: 1.55rem 1.4rem 1.35rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.testimonial:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c9dcf0; }
+.testimonial::after {
+  content: "”";
+  position: absolute;
+  top: .1rem;
+  right: 1.1rem;
+  font: 800 4.2rem/1 var(--font-head);
+  color: #e8f1fb;
+  pointer-events: none;
+}
+.testimonial__stars { display: flex; gap: 2px; color: #f59a1f; }
+.testimonial__stars svg { width: 15px; height: 15px; }
+.testimonial__quote { position: relative; z-index: 1; margin: 0; font-size: .92rem; line-height: 1.6; color: #35506b; }
+.testimonial__person { display: flex; align-items: center; gap: .7rem; margin-top: auto; padding-top: .3rem; }
+.testimonial__person img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
+.testimonial__person strong { display: block; font-size: .9rem; color: var(--navy); line-height: 1.2; }
+.testimonial__person small { font-size: .76rem; color: var(--muted); }
+
+/* ------------------------------------------------------- India landmarks band */
+/* decorative strip: never intercepts clicks, hovers, drags or text selection */
+.india-band,
+.india-band * {
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.india-band img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.india-band { position: relative; background: var(--paper); border-top: 1px solid var(--line); overflow: hidden; }
+.india-band__caption {
+  position: absolute;
+  z-index: 14;
+  top: clamp(.8rem, 2.2vw, 1.9rem);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.india-band__caption .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.india-band__caption span {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 .68rem/1.2 var(--font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #2b5f92;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(7, 84, 166, .14);
+  border-radius: 100px;
+  padding: .4rem .7rem;
+  backdrop-filter: blur(6px);
+}
+.india-band__caption span::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.india-animation-section {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 4;
+  background: url("assets/img/india-landmarks-road.webp") no-repeat center bottom;
+  background-size: cover;
+  background-color: var(--paper);
+  overflow: hidden;
+}
+.india-animation-section__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+}
+/* soft haze so the caption and vehicles stay readable on any artwork */
+.india-animation-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(244, 249, 255, .28) 0%, rgba(244, 249, 255, 0) 38%,
+              rgba(244, 249, 255, 0) 78%, rgba(244, 249, 255, .22) 100%);
+  pointer-events: none;
+}
+.india-animation-section .bike {
+  position: absolute;
+  bottom: 3.5%;
+  width: clamp(52px, 7.2vw, 104px);
+  height: auto;
+  z-index: 10;
+  filter: drop-shadow(0 8px 12px rgba(3, 28, 51, .18));
+  will-change: left;
+}
+.bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 26s linear infinite; }
+.bike-rtl, .bike--rtl { right: -12%; animation: moveRTL 34s linear infinite; }
+
+
+@keyframes moveLTR { from { left: -12%; } to { left: 100%; } }
+@keyframes moveRTL { from { right: -12%; } to { right: 100%; } }
+
+/* --------------------------------------------------------------- responsive */
+@media (max-width: 1080px) {
+  .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 940px) {
+  .float-stack { right: .85rem; bottom: calc(.9rem + env(safe-area-inset-bottom)); gap: .55rem; }
+  .quick-form-tab { padding: 1rem .46rem; }
+  .quick-form-tab__text { font-size: .66rem; letter-spacing: .11em; }
+  /* while the consent notice is up, keep the screen clear instead of stacking on it */
+  body.has-cookie .float-stack { opacity: 0 !important; pointer-events: none !important; }
+  .float-btn { --size: 46px; }
+  .float-btn__icon svg { width: 20px; height: 20px; }
+  .float-btn__label { display: none; }
+  .mobile-bar { display: none !important; }
+  body { padding-bottom: 0 !important; }
+  .cookie-bar { bottom: calc(.8rem + env(safe-area-inset-bottom)); }
+  .india-band__caption span:nth-child(2) { display: none; }
+}
+@media (max-width: 768px) {
+  .india-animation-section { aspect-ratio: 12 / 4; }
+  .india-band__caption { top: .7rem; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .lead-modal__dialog { width: calc(100% - 1.1rem); border-radius: 18px; margin-top: .55rem; padding: 1.15rem 1.05rem 1rem; }
+  .lead-modal__badges { display: none; }
+  .lead-modal__dialog h2 { font-size: 1.22rem; margin-bottom: .3rem; }
+  .lead-modal__sub { font-size: .86rem; margin-bottom: .9rem; }
+  .lead-modal .form-grid { gap: .7rem; }
+  .lead-modal .field { gap: .25rem; }
+  .lead-modal .field label { font-size: .74rem; }
+  .lead-modal .field input,
+  .lead-modal .field select { padding: .58rem .7rem; font-size: .88rem; }
+  .lead-modal .field--full { grid-column: auto; }
+  .lead-modal__foot { margin-top: .7rem; padding-top: .7rem; }
+  .float-stack { gap: .45rem; }
+  .india-animation-section { aspect-ratio: 8 / 4; }
+  .india-animation-section .bike { width: clamp(46px, 13vw, 74px); bottom: 4%; }
+}
+@media (max-width: 420px) {
+  .india-band__caption span { font-size: .6rem; padding: .3rem .55rem; }
+}
+
+/* ------------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: reduce) {
+  .float-btn { opacity: 1; transform: none; animation: none; }
+  .float-btn--pulse::before { animation: none; }
+  .quick-form-tab { animation: none; transition: none; }
+  .india-animation-section .bike { animation: none; }
+  .bike-ltr { left: 6%; }
+  .bike-rtl { right: 6%; }
+  .lead-modal__dialog, .lead-modal__backdrop { animation: none; }
+}
+
+/* ---------------------------------------------- image skeletons + lazy fade */
+.js .split__media,
+.js .hero__media { position: relative; }
+.js .split__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #e6eef8 28%, #f4f9fe 50%, #e6eef8 72%);
+  background-size: 220% 100%;
+  animation: skShimmer 1.2s linear infinite;
+}
+.js .split__media img {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.js .split__media.is-loaded::before { opacity: 0; visibility: hidden; animation: none; }
+.js .split__media.is-loaded img { opacity: 1; }
+.js .testimonial__person img { opacity: 0; transition: opacity .4s ease; }
+.js .testimonial__person img.is-loaded { opacity: 1; }
+
+/* chunked rendering via content-visibility was removed: intrinsic-size
+   placeholders made the page jump while scrolling and threw anchor targets off. */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .split__media::before { animation: none; }
+  .js .split__media img,
+  .js .testimonial__person img { transition: none; }
+}

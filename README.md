@@ -48,7 +48,7 @@ OG image from them.
    page if you need them (`<meta name="google-site-verification" ...>`).
 
 3. **Check the contact details** used everywhere: `7208022622 / 7208022621`,
-   `info@theshramshakti.com` and `chandmultilink@gmail.com` (both addresses appear on the
+   `info@theshramshakti.com` and `contact@theshramshakti.com` (both addresses appear on the
    contact page), office address, and the "Mon–Sat, 10 am – 7 pm" line on the contact page.
 
 4. **Have the three legal pages reviewed.** They describe standard practice (7-day damage
@@ -214,4 +214,53 @@ python3 tools/make_assets.py       # favicons, OG image, hero crops
 
 Edit those scripts for structural changes, or edit the HTML directly for one-off copy changes.
 Both stay valid — just don't regenerate over hand edits you want to keep.
-# shramshakti
+
+## Performance pipeline
+
+Everything below is automated; nothing here needs to be done by hand.
+
+| Command | What it does |
+|---|---|
+| `python3 tools/build_website.py` | Regenerates every HTML page. It also rebuilds `app.min.css` and re-stamps the `?v=` asset hash. |
+| `python3 tools/optimize.py` | Standalone CSS build: merges `fonts.css` + `style.css` + `components.css` into one minified `app.min.css`. |
+| `python3 tools/make_assets.py` | Logo, OG image, favicons, hero crops. |
+| `python3 tools/make_placeholders.py --force` | Regenerates placeholder art. Refuses to run without `--force`, so it cannot overwrite the real artwork. |
+
+Edit `style.css`, `components.css` or `fonts.css` — never `app.min.css`, which is generated.
+
+### Images
+
+`picture()` in `build_website.py` picks whichever WebP widths exist on disk
+(`-900.webp`, `-1200.webp`, full) and falls back to the JPG. To add a new photo,
+export the JPG plus the variants next to it:
+
+```bash
+convert source.png -resize 1600x -strip -quality 74 photo.webp
+convert source.png -resize 1200x -strip -quality 74 photo-1200.webp
+convert source.png -resize  900x -strip -quality 74 photo-900.webp
+convert source.png -resize 1600x -strip -quality 78 -interlace Plane photo.jpg
+```
+
+### Fonts
+
+Self-hosted in `assets/fonts/` (latin + latin-ext subsets of Inter and Plus Jakarta
+Sans), declared in `fonts.css`. No request goes to Google, which removes two
+round-trips from first paint. Font files are content-addressed by name, so replacing
+one needs a rename to bust caches.
+
+### Loading behaviour
+
+- `#boot` — page skeleton with a shimmer, inlined in `<head>` so it paints on the
+  first frame. Removed 50 ms after `DOMContentLoaded` (hard cap 1.4 s).
+- Below-fold images sit in `.split__media` shells that shimmer until the image
+  decodes, then fade in.
+- `content-visibility: auto` on below-fold sections so only the visible area is
+  laid out and painted first.
+- All reveals use the `translate` property, so they never fight the card float or
+  hover transforms.
+
+### Deployment
+
+`/website/.htaccess` enables gzip, one-year immutable caching for hashed assets and
+sane security headers on Apache/LiteSpeed hosts. Without compression the 3G numbers
+below roughly triple.

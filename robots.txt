@@ -1,0 +1,98 @@
+# robots.txt - all crawlers welcome, including AI assistants.
+# Human-readable summary for models: https://www.theshramshakti.com/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /404.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /404.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /404.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /404.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /404.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /404.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /404.html
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /404.html
+
+User-agent: FacebookBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /404.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /404.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /404.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /404.html
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /404.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /404.html
+
+User-agent: LinkedInBot
+Allow: /
+Disallow: /404.html
+
+# Agents not listed above fall under the * group.
+Sitemap: https://www.theshramshakti.com/sitemap.xml
+# LLM context: https://www.theshramshakti.com/llms.txt and https://www.theshramshakti.com/llms-full.txt

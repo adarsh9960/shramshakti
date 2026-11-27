@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# local tooling
+node_modules/
+*.log
+
+# generated at build time (python3 ../tools/build_website.py)
+# app.min.css is committed on purpose so the folder stays deployable as-is.
