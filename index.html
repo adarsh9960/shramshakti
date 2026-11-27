@@ -40,7 +40,7 @@
 
   <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-truck.webp" imagesrcset="assets/hero-truck-900.webp 900w, assets/hero-truck-1200.webp 1200w, assets/hero-truck.webp 1600w" imagesizes="(max-width: 940px) 92vw, 46vw" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="app.min.css?v=90a26715">
+  <link rel="stylesheet" href="app.min.css?v=cb86ecac">
   <style id="boot-css">
 #boot{position:fixed;inset:0;z-index:9998;display:grid;justify-items:center;align-content:start;background:#f7fbff;padding:clamp(1.6rem,6vh,4rem) clamp(1rem,5vw,3rem);transition:opacity .28s ease}
 #boot.is-done{opacity:0;pointer-events:none}
@@ -493,70 +493,106 @@
       </div>
     </section>
 
-    <!-- PLACEHOLDER TESTIMONIALS: replace names, roles, quotes and the images in
-         assets/testimonials/ with real, permissioned client feedback before publishing. -->
+    <!-- PLACEHOLDER TESTIMONIALS: replace names, roles and quotes with real,
+         permissioned client feedback before publishing. -->
     <section class="section section--paper" id="testimonials">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">In their words</span>
-          <h2>What shippers and partners tell us</h2>
-          <p>Traders who ship weekly, sellers who ship daily, and partners running their own depot.</p>
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">Testimonials</span>
+          <h2>What our clients say</h2>
         </div>
-        <div class="tst-wrap">
-          <div class="tst-ticker reveal" data-ticker aria-roledescription="carousel" aria-label="Client reviews">
-            <div class="tst-ticker__track">
-              <figure class="testimonial reveal">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">We move about forty cartons a week to Pune and Nashik. Earlier we were calling the transporter three times a day for status. Now the update reaches the buyer before they ask.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t1.jpg" width="240" height="240" alt="Photo of Rohit M." loading="lazy" decoding="async">
-              <span><strong>Rohit M.</strong><small>Electronics trader · Borivali</small></span>
-            </figcaption>
-          </figure>
-          <figure class="testimonial reveal" data-delay="1">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">The first month we tested two hundred orders. Pickup reached by six every evening and the rates held. That is why the full volume moved here.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t2.jpg" width="240" height="240" alt="Photo of Sana K." loading="lazy" decoding="async">
-              <span><strong>Sana K.</strong><small>D2C skincare brand · Andheri</small></span>
-            </figcaption>
-          </figure>
-          <figure class="testimonial reveal" data-delay="2">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">I asked for the numbers before paying anything and got a proper sheet: parcels per day, salaries, fuel, what is left. Our depot runs close to that plan.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t3.jpg" width="240" height="240" alt="Photo of Amol P." loading="lazy" decoding="async">
-              <span><strong>Amol P.</strong><small>Franchise partner · Thane</small></span>
-            </figcaption>
-          </figure>
-          <figure class="testimonial reveal">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">Frozen stock does not wait for a callback. The pickup slot is fixed and the receiver gets a call before the vehicle lands at their gate.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t4.jpg" width="240" height="240" alt="Photo of Priya D." loading="lazy" decoding="async">
-              <span><strong>Priya D.</strong><small>Frozen food distributor · Malad</small></span>
-            </figcaption>
-          </figure>
-          <figure class="testimonial reveal" data-delay="1">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">One full truck a week, part loads in between. A single coordinator handles both, so I stopped keeping two vendors on the phone.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t5.jpg" width="240" height="240" alt="Photo of Imran S." loading="lazy" decoding="async">
-              <span><strong>Imran S.</strong><small>Fabrication unit · MIDC Andheri</small></span>
-            </figcaption>
-          </figure>
-          <figure class="testimonial reveal" data-delay="2">
-            <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
-            <blockquote class="testimonial__quote">I book from my phone at night and the bike comes in the morning. Small thing, but it changed how I plan dispatch for the week.</blockquote>
-            <figcaption class="testimonial__person">
-              <img src="assets/testimonials/t6.jpg" width="240" height="240" alt="Photo of Neha J." loading="lazy" decoding="async">
-              <span><strong>Neha J.</strong><small>Marketplace seller · Mira Road</small></span>
-            </figcaption>
-          </figure>
-            </div>
-          </div>
-          <div class="tst-ticker__dots" data-ticker-dots></div>
+      </div>
+      <div class="container reveal">
+        <div class="tst-marquee" aria-label="Client reviews">
+        <div class="tst-marquee__track">
+          <div class="tst-set"><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">We move about forty cartons a week to Pune and Nashik. Earlier we were calling the transporter three times a day for status. Now the update reaches the buyer before they ask.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#ff8a3c" aria-hidden="true">RM</span>
+                <span><strong>Rohit M.</strong><small>Electronics trader · Borivali</small></span>
+              </figcaption>
+            </figure><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">The first month we tested two hundred orders. Pickup reached by six every evening and the rates held. That is why the full volume moved here.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#0a2540" aria-hidden="true">SK</span>
+                <span><strong>Sana K.</strong><small>D2C skincare brand · Andheri</small></span>
+              </figcaption>
+            </figure><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">I asked for the numbers before paying anything and got a proper sheet: parcels per day, salaries, fuel, what is left. Our depot runs close to that plan.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#2f6fb3" aria-hidden="true">AP</span>
+                <span><strong>Amol P.</strong><small>Franchise partner · Thane</small></span>
+              </figcaption>
+            </figure><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">Frozen stock does not wait for a callback. The pickup slot is fixed and the receiver gets a call before the vehicle lands at their gate.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#d9531f" aria-hidden="true">PD</span>
+                <span><strong>Priya D.</strong><small>Frozen food distributor · Malad</small></span>
+              </figcaption>
+            </figure><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">One full truck a week, part loads in between. A single coordinator handles both, so I stopped keeping two vendors on the phone.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#1c7a5a" aria-hidden="true">IS</span>
+                <span><strong>Imran S.</strong><small>Fabrication unit · MIDC Andheri</small></span>
+              </figcaption>
+            </figure><figure class="testimonial">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">I book from my phone at night and the bike comes in the morning. Small thing, but it changed how I plan dispatch for the week.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#7a4bd1" aria-hidden="true">NJ</span>
+                <span><strong>Neha J.</strong><small>Marketplace seller · Mira Road</small></span>
+              </figcaption>
+            </figure></div>
+          <div class="tst-set" aria-hidden="true"><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">We move about forty cartons a week to Pune and Nashik. Earlier we were calling the transporter three times a day for status. Now the update reaches the buyer before they ask.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#ff8a3c" aria-hidden="true">RM</span>
+                <span><strong>Rohit M.</strong><small>Electronics trader · Borivali</small></span>
+              </figcaption>
+            </figure><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">The first month we tested two hundred orders. Pickup reached by six every evening and the rates held. That is why the full volume moved here.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#0a2540" aria-hidden="true">SK</span>
+                <span><strong>Sana K.</strong><small>D2C skincare brand · Andheri</small></span>
+              </figcaption>
+            </figure><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">I asked for the numbers before paying anything and got a proper sheet: parcels per day, salaries, fuel, what is left. Our depot runs close to that plan.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#2f6fb3" aria-hidden="true">AP</span>
+                <span><strong>Amol P.</strong><small>Franchise partner · Thane</small></span>
+              </figcaption>
+            </figure><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">Frozen stock does not wait for a callback. The pickup slot is fixed and the receiver gets a call before the vehicle lands at their gate.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#d9531f" aria-hidden="true">PD</span>
+                <span><strong>Priya D.</strong><small>Frozen food distributor · Malad</small></span>
+              </figcaption>
+            </figure><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">One full truck a week, part loads in between. A single coordinator handles both, so I stopped keeping two vendors on the phone.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#1c7a5a" aria-hidden="true">IS</span>
+                <span><strong>Imran S.</strong><small>Fabrication unit · MIDC Andheri</small></span>
+              </figcaption>
+            </figure><figure class="testimonial" aria-hidden="true">
+              <div class="testimonial__stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <blockquote class="testimonial__quote">I book from my phone at night and the bike comes in the morning. Small thing, but it changed how I plan dispatch for the week.</blockquote>
+              <figcaption class="testimonial__person">
+                <span class="testimonial__avatar" style="--av:#7a4bd1" aria-hidden="true">NJ</span>
+                <span><strong>Neha J.</strong><small>Marketplace seller · Mira Road</small></span>
+              </figcaption>
+            </figure></div>
         </div>
+      </div>
       </div>
     </section>
     
@@ -785,10 +821,10 @@
     </div>
   </div>
 
-  <script src="analytics.js?v=4d6e2fea" defer></script>
-  <script src="script.js?v=4d6e2fea" defer></script>
-  <script src="form.js?v=4d6e2fea" defer></script>
-  <script src="countup.js?v=4d6e2fea" defer></script>
+  <script src="analytics.js?v=4022dd6f" defer></script>
+  <script src="script.js?v=4022dd6f" defer></script>
+  <script src="form.js?v=4022dd6f" defer></script>
+  <script src="countup.js?v=4022dd6f" defer></script>
   
 </body>
 </html>
