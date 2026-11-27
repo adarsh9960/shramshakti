@@ -1,10 +1,8 @@
-# Files in this folder that must not be published by the Worker.
+# Files in this folder that must not be published as static assets.
 .gitignore
 .htaccess
 README.md
 wrangler.jsonc
 worker.js
 .assetsignore
-_headers
-_redirects
 assets/img/testimonials/
