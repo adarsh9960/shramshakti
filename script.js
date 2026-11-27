@@ -397,6 +397,16 @@
     window.addEventListener("resize", sync);
   }
 
+  /* the quick-inquiry tab would sit on top of footer links — park it there */
+  var siteFooter = document.querySelector(".site-footer");
+  if (siteFooter && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        document.body.classList.toggle("at-footer", entry.isIntersecting);
+      });
+    }, { threshold: 0.08 }).observe(siteFooter);
+  }
+
   /* ------------------------------------------- never leave content unrevealed */
   var revealPast = function () {
     var limit = window.scrollY + window.innerHeight * 1.06;

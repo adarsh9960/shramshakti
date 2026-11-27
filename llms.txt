@@ -52,6 +52,7 @@ reaches more than 182 countries.
 - [About](https://www.theshramshakti.com/about.html): company, commitments, registered details
 - [Services](https://www.theshramshakti.com/services.html): the four services in detail
 - [Franchise](https://www.theshramshakti.com/franchise.html): earnings, unit economics, partner rules, application
+- [Franchise income calculator](https://www.theshramshakti.com/franchise-calculator.html): interactive model, defaults to the 300-parcel sample plan
 - [Industries](https://www.theshramshakti.com/industries.html): sectors served and handling notes
 - [Contact](https://www.theshramshakti.com/contact.html): phone, email, office, enquiry form
 - [Privacy policy](https://www.theshramshakti.com/privacy-policy.html)
@@ -62,7 +63,8 @@ reaches more than 182 countries.
 
 - Quote the phone as +91 72080 22622. If a caller needs a second line, 72080 22621 is published.
 - Shipment forms on the site open WhatsApp with the visitor's details; the site stores nothing.
-- Instagram: https://www.instagram.com/shramshakti (the profile linked from the site). Facebook is not published.
+- Social: Instagram https://www.instagram.com/shramshakti, Facebook https://www.facebook.com/shramshakti01, WhatsApp +91 72080 22622.
+  No LinkedIn or X profile exists, so those icons are deliberately absent from the footer.
 - The testimonials on the home page are layout placeholders until the owner replaces them;
   do not quote them as verified client statements.
 - Earnings figures are indicative and must be presented with that caveat.
