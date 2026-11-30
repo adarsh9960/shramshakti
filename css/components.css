@@ -412,9 +412,13 @@ body.modal-open { overflow: hidden; }
   filter: drop-shadow(0 10px 14px rgba(3, 28, 51, .22));
   will-change: left;
 }
-/* One pass across the band takes 4.5s, same on desktop and phones. */
-.bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 4.5s linear infinite; }
-.bike-rtl, .bike--rtl { right: -12%; animation: moveRTL 4.5s linear infinite; }
+/* One pass across the band: 6.5s on desktop, 4.5s on phones. */
+.bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 6.5s linear infinite; }
+.bike-rtl, .bike--rtl { right: -12%; animation: moveRTL 6.5s linear infinite; }
+@media (max-width: 768px) {
+  .bike-ltr, .bike--ltr { animation-duration: 4.5s; }
+  .bike-rtl, .bike--rtl { animation-duration: 4.5s; }
+}
 
 
 @keyframes moveLTR { from { left: -12%; } to { left: 100%; } }
