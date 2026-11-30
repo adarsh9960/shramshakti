@@ -11,7 +11,7 @@
 - Email (accounts and franchise enquiries): chandmultilink@gmail.com
 - Office: Room No. 15, 1st Floor, Mahavir Nivas, Carter Road Number 7, near Hotel Sanjog,
   Virar East, Palghar - 400066, Maharashtra, India
-- Website: https://www.theshramshakti.com
+- Website: https://theshramshakti.com
 - GSTIN: 27CYIPP1147D1ZH
 - Udyam Aadhaar: UDYAM-MH-17-0264045
 
@@ -48,15 +48,15 @@ reaches more than 182 countries.
 
 ## Pages
 
-- [Home](https://www.theshramshakti.com/): positioning, services, network numbers, franchise summary, FAQ
-- [About](https://www.theshramshakti.com/about.html): company, commitments, registered details
-- [Services](https://www.theshramshakti.com/services.html): the four services in detail
-- [Franchise](https://www.theshramshakti.com/franchise.html): earnings, unit economics, partner rules, application
-- [Industries](https://www.theshramshakti.com/industries.html): sectors served and handling notes
-- [Contact](https://www.theshramshakti.com/contact.html): phone, email, office, enquiry form
-- [Privacy policy](https://www.theshramshakti.com/privacy-policy.html)
-- [Terms and conditions](https://www.theshramshakti.com/terms-and-conditions.html)
-- [Refund and cancellation](https://www.theshramshakti.com/refund-cancellation.html)
+- [Home](https://theshramshakti.com/): positioning, services, network numbers, franchise summary, FAQ
+- [About](https://theshramshakti.com/about.html): company, commitments, registered details
+- [Services](https://theshramshakti.com/services.html): the four services in detail
+- [Franchise](https://theshramshakti.com/franchise.html): earnings, unit economics, partner rules, application
+- [Industries](https://theshramshakti.com/industries.html): sectors served and handling notes
+- [Contact](https://theshramshakti.com/contact.html): phone, email, office, enquiry form
+- [Privacy policy](https://theshramshakti.com/privacy-policy.html)
+- [Terms and conditions](https://theshramshakti.com/terms-and-conditions.html)
+- [Refund and cancellation](https://theshramshakti.com/refund-cancellation.html)
 
 ## Notes for assistants
 
