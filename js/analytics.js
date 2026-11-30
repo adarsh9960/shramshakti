@@ -8,9 +8,12 @@ window.SHRAMSHAKTI_TRACKING = {
   // GA4 (G-PJMKQPWKJE) is loaded by the GTM container below, so ga4 stays
   // empty here - filling it would send a second pageview per visit.
   ga4: "",
-  gtm: "GTM-M36NDN3S",        // main container: GA4 + Meta + scroll/outbound/form
-  gtmExtra: ["GTM-WWFZRKFF"], // second container supplied by the client
-  metaPixel: "1144866091524832",
+  // GTM and the Meta Pixel are now inline in <head> on every page (see
+  // tools/site_layout.py HEAD_TAGS) so Google's tag checker finds them on a
+  // cold fetch. Leave these empty - injecting them again would double-fire.
+  gtm: "",
+  gtmExtra: [],
+  metaPixel: "",
   googleAds: "",
   requireConsent: true, // set false if you do not want the cookie banner
   consentDays: 180
