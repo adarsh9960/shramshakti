@@ -412,8 +412,13 @@ body.modal-open { overflow: hidden; }
   filter: drop-shadow(0 10px 14px rgba(3, 28, 51, .22));
   will-change: left;
 }
-.bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 26s linear infinite; }
-.bike-rtl, .bike--rtl { right: -12%; animation: moveRTL 34s linear infinite; }
+/* One pass across the band: 2s on desktop, 2.5s on phones. */
+.bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 2s linear infinite; }
+.bike-rtl, .bike--rtl { right: -12%; animation: moveRTL 2s linear infinite; }
+@media (max-width: 768px) {
+  .bike-ltr, .bike--ltr { animation-duration: 2.5s; }
+  .bike-rtl, .bike--rtl { animation-duration: 2.5s; }
+}
 
 
 @keyframes moveLTR { from { left: -12%; } to { left: 100%; } }
