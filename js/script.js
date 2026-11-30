@@ -16,6 +16,15 @@
     autoOpenCooldownDays: 7               // silence after a dismissal, in days
   };
 
+  /* Home appliances lands straight in WhatsApp — the crew books the slot there. */
+  if (window.location.hash === "#appliances" && !window.sessionStorage.getItem("ss-wa-appliances")) {
+    try { window.sessionStorage.setItem("ss-wa-appliances", "1"); } catch (error) { /* private mode */ }
+    window.setTimeout(function () {
+      window.location.replace("https://wa.me/917208022622?text=" +
+        encodeURIComponent("Hi Shramshakti, I want to book a home appliance delivery."));
+    }, 1200);
+  }
+
   /* ------------------------------------------- boot skeleton + image loading */
   var boot = document.getElementById("boot");
   if (boot) {
