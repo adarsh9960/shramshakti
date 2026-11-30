@@ -401,11 +401,15 @@ body.modal-open { overflow: hidden; }
 }
 .india-animation-section .bike {
   position: absolute;
-  bottom: 3.5%;
-  width: clamp(52px, 7.2vw, 104px);
+  /* lifted off the foreground carriageway onto the inner coastal lane.
+     The 16:4 band crops the top third of the photo (object-position:bottom),
+     so the inner lane lands at ~52% here. Below 768px the band shows the full
+     photo height, and the override further down pulls it back to ~22%. */
+  bottom: 52%;
+  width: clamp(66px, 9.2vw, 134px);
   height: auto;
   z-index: 10;
-  filter: drop-shadow(0 8px 12px rgba(3, 28, 51, .18));
+  filter: drop-shadow(0 10px 14px rgba(3, 28, 51, .22));
   will-change: left;
 }
 .bike-ltr, .bike--ltr { left: -12%; animation: moveLTR 26s linear infinite; }
@@ -435,6 +439,7 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width: 768px) {
   .india-animation-section { aspect-ratio: 12 / 4; }
+  .india-animation-section .bike { bottom: 22%; width: clamp(56px, 9vw, 88px); }
   .india-band__caption { top: .7rem; }
 }
 @media (max-width: 640px) {
@@ -451,7 +456,7 @@ body.modal-open { overflow: hidden; }
   .lead-modal__foot { margin-top: .7rem; padding-top: .7rem; }
   .float-stack { gap: .45rem; }
   .india-animation-section { aspect-ratio: 8 / 4; }
-  .india-animation-section .bike { width: clamp(46px, 13vw, 74px); bottom: 4%; }
+  .india-animation-section .bike { width: clamp(54px, 15vw, 86px); bottom: 22%; }
 }
 @media (max-width: 420px) {
   .india-band__caption span { font-size: .6rem; padding: .3rem .55rem; }
