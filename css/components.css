@@ -403,9 +403,9 @@ body.modal-open { overflow: hidden; }
   position: absolute;
   /* lifted off the foreground carriageway onto the inner coastal lane.
      The 16:4 band crops the top third of the photo (object-position:bottom),
-     so the inner lane lands at ~52% here. Below 768px the band shows the full
+     so the lane edge lands at ~20% here. Below 768px the band shows the full
      photo height, and the override further down pulls it back to 10%. */
-  bottom: 52%;
+  bottom: 20%;
   width: clamp(66px, 9.2vw, 134px);
   height: auto;
   z-index: 10;
