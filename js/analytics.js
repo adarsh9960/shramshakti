@@ -5,10 +5,13 @@
    Events fired by script.js: generate_lead, click_call, click_contact, faq_open
    ========================================================================== */
 window.SHRAMSHAKTI_TRACKING = {
-  ga4: "",            // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
-  gtm: "",            // Google Tag Manager container, e.g. "GTM-XXXXXXX" (optional)
-  metaPixel: "",      // Meta (Facebook) Pixel ID, e.g. "1234567890123456"
-  googleAds: "",      // Google Ads conversion ID, e.g. "AW-123456789" (optional)
+  // GA4 (G-PJMKQPWKJE) is loaded by the GTM container below, so ga4 stays
+  // empty here - filling it would send a second pageview per visit.
+  ga4: "",
+  gtm: "GTM-M36NDN3S",        // main container: GA4 + Meta + scroll/outbound/form
+  gtmExtra: ["GTM-WWFZRKFF"], // second container supplied by the client
+  metaPixel: "1144866091524832",
+  googleAds: "",
   requireConsent: true, // set false if you do not want the cookie banner
   consentDays: 180
 };
@@ -57,6 +60,19 @@ window.SHRAMSHAKTI_TRACKING = {
     document.head.appendChild(script);
   }
 
+  // A page can host more than one container. The first one owns the
+  // dataLayer bootstrap above; the rest just get their script injected.
+  function loadGtmContainers(primary, extra) {
+    loadGtm(primary);
+    (extra || []).forEach(function (id) {
+      if (!id || id === primary) return;
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
+      document.head.appendChild(script);
+    });
+  }
+
   function loadGa4(id, adsId) {
     if (!id && !adsId) return;
     window.dataLayer = window.dataLayer || [];
@@ -100,7 +116,7 @@ window.SHRAMSHAKTI_TRACKING = {
   function loadTags() {
     if (state.loaded) return;
     state.loaded = true;
-    loadGtm(config.gtm);
+    loadGtmContainers(config.gtm, config.gtmExtra);
     loadGa4(config.ga4, config.googleAds);
     loadMetaPixel(config.metaPixel);
     state.queue.forEach(function (call) { dispatch(call[0], call[1]); });
