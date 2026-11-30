@@ -1,8 +1,0 @@
-# Files in this folder that must not be published as static assets.
-.gitignore
-.htaccess
-README.md
-wrangler.jsonc
-worker.js
-.assetsignore
-assets/img/testimonials/

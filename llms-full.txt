@@ -39,7 +39,7 @@ Monthly volume and margin review for franchise partners.
 ## Network
 
 - Domestic: road and cargo lanes across India, with partner depots handling the last mile.
-- International: an import-export chain covering more than 182 countries.
+- Coverage: more than 75 pin codes across India.
 - Sector coverage: manufacturing, frozen food, industrial areas and MIDC, cosmetics and FMCG,
   e-commerce sellers, B2B and B2C customers.
 
@@ -93,8 +93,7 @@ not published as fixed numbers. Refunds of franchise fees follow the signed fran
 
 Q: Do you deliver outside Mumbai?
 A: Yes. Pickups are booked in Mumbai and around partner depots, and shipments move across India
-through the road and cargo network. International shipments use the import-export chain covering
-more than 182 countries.
+through the road and cargo network, reaching more than 75 pin codes across India.
 
 Q: How much can a franchise partner earn?
 A: The guide uses a flat 20% margin. A depot billing Rs 1.5-2 lakh a month keeps roughly

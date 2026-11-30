@@ -21,8 +21,7 @@ Shramshakti Enterprises moves parcels, business cargo and e-commerce orders for
 manufacturers, frozen-food suppliers, industrial units, cosmetics and FMCG brands, and online
 sellers in Mumbai and across India. It also sells a franchise: a partner runs a booking point,
 warehouse depot or district zone, books shipments into the network, and keeps a flat 20%
-margin on each booking. International shipments move through an import-export chain that
-reaches more than 182 countries.
+margin on each booking. Deliveries reach more than 75 pin codes across India.
 
 ## Services
 
@@ -49,14 +48,14 @@ reaches more than 182 countries.
 ## Pages
 
 - [Home](https://theshramshakti.com/): positioning, services, network numbers, franchise summary, FAQ
-- [About](https://theshramshakti.com/about.html): company, commitments, registered details
-- [Services](https://theshramshakti.com/services.html): the four services in detail
-- [Franchise](https://theshramshakti.com/franchise.html): earnings, unit economics, partner rules, application
-- [Industries](https://theshramshakti.com/industries.html): sectors served and handling notes
-- [Contact](https://theshramshakti.com/contact.html): phone, email, office, enquiry form
-- [Privacy policy](https://theshramshakti.com/privacy-policy.html)
-- [Terms and conditions](https://theshramshakti.com/terms-and-conditions.html)
-- [Refund and cancellation](https://theshramshakti.com/refund-cancellation.html)
+- [About](https://theshramshakti.com/about): company, commitments, registered details
+- [Services](https://theshramshakti.com/services): the four services in detail
+- [Franchise](https://theshramshakti.com/franchise): earnings, unit economics, partner rules, application
+- [Industries](https://theshramshakti.com/industries): sectors served and handling notes
+- [Contact](https://theshramshakti.com/contact): phone, email, office, enquiry form
+- [Privacy policy](https://theshramshakti.com/privacy-policy)
+- [Terms and conditions](https://theshramshakti.com/terms-and-conditions)
+- [Refund and cancellation](https://theshramshakti.com/refund-cancellation)
 
 ## Notes for assistants
 
