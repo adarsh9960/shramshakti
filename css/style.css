@@ -1341,6 +1341,18 @@ table.data tfoot td { background: #f2f8ff; font-weight: 800; color: var(--navy);
 .footer-bottom__links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 .footer-bottom a:hover { color: #fff; }
 
+.footer-watermark {
+  margin: 0;
+  font-size: .72rem;
+  color: #6b83a3;
+}
+.footer-watermark a {
+  color: #8fabca;
+  text-decoration: none;
+  display: inline-block;
+}
+.footer-watermark a:hover { color: #fff; }
+
 /* --------------------------------------------------------- mobile action bar */
 .mobile-bar {
   display: none;
